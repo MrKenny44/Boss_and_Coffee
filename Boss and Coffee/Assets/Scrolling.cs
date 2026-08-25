@@ -12,11 +12,10 @@ public class Scrolling : MonoBehaviour
     [SerializeField] private Grid grid;
 
     [Header("Tilemaps")]
+    [SerializeField] private Tilemap chunkPrefab;
     [SerializeField] private Tilemap tilemapStartzone;
     [SerializeField] private Tilemap tilemapHindernisse;
     [SerializeField] private Tilemap[] biomTilemapArray;
-
-    [SerializeField] private Tilemap chunkPrefab;
 
 
     [Header("Scrolling")]

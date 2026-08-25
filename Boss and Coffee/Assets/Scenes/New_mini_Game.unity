@@ -9379,7 +9379,7 @@ RectTransform:
   - {fileID: 1611176076}
   - {fileID: 279283178}
   m_Father: {fileID: 1684840769}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -11870,7 +11870,7 @@ Transform:
   - {fileID: 67886333}
   - {fileID: 828694184}
   m_Father: {fileID: 1684840769}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!483693784 &1616014352
 TilemapRenderer:
@@ -13326,11 +13326,11 @@ Transform:
   m_Children:
   - {fileID: 1808286584}
   - {fileID: 1025701047}
+  - {fileID: 1865045954}
   - {fileID: 1616014351}
   - {fileID: 1977774530}
   - {fileID: 1858278549}
   - {fileID: 1337848006}
-  - {fileID: 1865045954}
   - {fileID: 2003967367}
   m_Father: {fileID: 1555257789}
   m_RootOrder: 0
@@ -14439,7 +14439,7 @@ RectTransform:
   - {fileID: 140457263}
   - {fileID: 75672067}
   m_Father: {fileID: 1684840769}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -15903,7 +15903,7 @@ RectTransform:
   - {fileID: 1404556498}
   - {fileID: 479940532}
   m_Father: {fileID: 1684840769}
-  m_RootOrder: 6
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -19599,7 +19599,7 @@ RectTransform:
   - {fileID: 2036930587}
   - {fileID: 1553270055}
   m_Father: {fileID: 1684840769}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
