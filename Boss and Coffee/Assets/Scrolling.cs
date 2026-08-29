@@ -14,7 +14,7 @@ public class Scrolling : MonoBehaviour
     [Header("Tilemaps")]
     [SerializeField] private Tilemap chunkPrefab;
     [SerializeField] private Tilemap tilemapStartzone;
-    [SerializeField] private Tilemap tilemapHindernisse;
+    [SerializeField] private Tilemap prefebTilemapHindernisse;
     [SerializeField] private Tilemap[] biomTilemapArray;
 
 
@@ -29,6 +29,8 @@ public class Scrolling : MonoBehaviour
 
     private Tilemap tilemapA;
     private Tilemap tilemapB;
+    private Tilemap tilemapHindernisseA;
+    private Tilemap tilemapHindernisseB;
     private Tile carpetTile;
 
     private float chunkWidth;
@@ -56,6 +58,9 @@ public class Scrolling : MonoBehaviour
     {
         tilemapA = Instantiate(chunkPrefab, grid.transform);
         tilemapB = Instantiate(chunkPrefab, grid.transform);
+        tilemapHindernisseA = Instantiate(prefebTilemapHindernisse, grid.transform);
+        tilemapHindernisseB = Instantiate(prefebTilemapHindernisse, grid.transform);
+
 
         carpetTile = ScriptableObject.CreateInstance<Tile>();
         carpetTile.sprite = carpet;
@@ -76,9 +81,13 @@ public class Scrolling : MonoBehaviour
     {
         GenerateChunk(tilemapA);
         GenerateChunk(tilemapB);
+        GenerateHindernisse(tilemapHindernisseA);
+        GenerateHindernisse(tilemapHindernisseB);
 
         nextBiom();
         tilemapB.transform.localPosition = Vector3.right * chunkWidth;
+        tilemapHindernisseA.transform.localPosition = Vector3.right * chunkWidth;
+        tilemapHindernisseB.transform.localPosition = Vector3.right * 2 * chunkWidth;
     }
 
 
@@ -88,10 +97,15 @@ public class Scrolling : MonoBehaviour
 
         tilemapA.transform.localPosition += Vector3.left * movement;
         tilemapB.transform.localPosition += Vector3.left * movement;
+
+        tilemapHindernisseA.transform.localPosition += Vector3.left * movement;
+        tilemapHindernisseB.transform.localPosition += Vector3.left * movement;
+
         tilemapStartzone.transform.localPosition += Vector3.left * movement;
 
 
         RecycleChunks();
+        RecycleHindernisse();
 
         var aktiveBiome = biom_list
             .Where(b => b.Active)
@@ -127,6 +141,24 @@ public class Scrolling : MonoBehaviour
         }
     }
 
+    private void RecycleHindernisse()
+    {
+        // A ist komplett links von B
+        if (tilemapHindernisseA.transform.position.x <= -chunkWidth)
+        {
+            tilemapHindernisseA.transform.localPosition = Vector3.right * chunkWidth;
+            GenerateHindernisse(tilemapHindernisseA);
+            return;
+        }
+
+        if (tilemapHindernisseB.transform.position.x <= -chunkWidth)
+        {
+            tilemapHindernisseB.transform.localPosition = Vector3.right * chunkWidth;
+            GenerateHindernisse(tilemapHindernisseB);
+            return;
+        }
+    }
+
 
     private void GenerateChunk(Tilemap tilemap)
     {
@@ -147,6 +179,40 @@ public class Scrolling : MonoBehaviour
         }
     }
 
+    private void GenerateHindernisse(Tilemap tilemap)
+    {
+        tilemap.ClearAllTiles();
+        foreach (Transform child in tilemap.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        int hindernisDistanz = 15;
+        int hindernisMinY = yMin + 1;
+        int hindernisMaxY = hindernisMinY + tilemapHeight - 5;
+
+        for (int x = xMin; x < xMin + tilemapWidth; x += hindernisDistanz)
+        {
+            int hindernisIndex = Random.Range(0, HindernisPrefebs.Length - 1);
+            int luecke = Random.Range(hindernisMinY, hindernisMaxY -2);
+            for (int y = hindernisMinY; y < hindernisMaxY; y++)
+            {
+                if (y == luecke)
+                {
+                    y += 2;
+                    continue;
+                }
+
+                GameObject hindernis = Instantiate(
+                   HindernisPrefebs[hindernisIndex],
+                   tilemap.transform
+               );
+
+                hindernis.transform.localPosition = new Vector3(x, y, transform.position.z);
+            }
+        }
+    }
+
     private void nextBiom()
     {
         var inaktiveBiome = biom_list
@@ -155,13 +221,11 @@ public class Scrolling : MonoBehaviour
 
         int inaktiveBiomeCount = inaktiveBiome.Count();
 
-        int biomIndex = Random.Range(0, inaktiveBiomeCount);
-
         if (inaktiveBiomeCount == 0)
         { 
             return; 
         }
-
+        int biomIndex = Random.Range(0, inaktiveBiomeCount);
         inaktiveBiome[biomIndex].Active = true;
         inaktiveBiome[biomIndex].Biom.transform.localPosition = Vector3.right * chunkWidth;
     }
